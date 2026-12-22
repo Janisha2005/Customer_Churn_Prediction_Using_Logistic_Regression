@@ -32,3 +32,21 @@ jobs:
           assert notebook.get("cells"), "Notebook contains no cells"
           print(f"Validated {len(notebook['cells'])} notebook cells.")
           PY
+      - name: Compile notebook Python cells
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          notebook = json.loads(Path("Customer_Churn_Prediction_Using_Logistic_Regression.ipynb").read_text(encoding="utf-8"))
+          checked = 0
+          for index, cell in enumerate(notebook["cells"]):
+              if cell.get("cell_type") == "code":
+                  source = cell.get("source", "")
+                  if isinstance(source, list):
+                      source = "".join(source)
+                  if source.strip():
+                      compile(source, f"Customer Churn notebook cell {index}", "exec")
+                      checked += 1
+          assert checked > 0
+          print(f"Compiled {checked} Python code cells.")
+          PY
