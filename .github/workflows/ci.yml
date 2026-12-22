@@ -1,0 +1,34 @@
+name: Notebook validation
+
+on:
+  push:
+    branches:
+      - main
+      - maintenance/notebook-validation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate notebook JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("Customer_Churn_Prediction_Using_Logistic_Regression.ipynb")
+          notebook = json.loads(path.read_text(encoding="utf-8"))
+          assert notebook.get("cells"), "Notebook contains no cells"
+          print(f"Validated {len(notebook['cells'])} notebook cells.")
+          PY
