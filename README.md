@@ -1,52 +1,53 @@
-## 🔍 Logistic Regression for Customer Churn Prediction
+# Telecom Customer Churn Prediction with Logistic Regression
 
-This project uses Logistic Regression to predict customer churn for a telecom dataset. The model was trained using Scikit-Learn and optimized using GridSearchCV for hyperparameter tuning.
+A binary-classification project that predicts whether a telecom customer is likely to churn. The workflow uses Scikit-learn preprocessing and Logistic Regression, with GridSearchCV for hyperparameter selection.
 
----
+## Workflow
 
-### 📊 Dataset Summary:
-- Binary classification: **Churn (Yes/No)**
-- Features include demographics, services, charges, tenure, and more
-- Preprocessing steps:
-  - Label encoding for categorical features
-  - Outlier removal using IQR method
-  - Train-test split (80-20)
-  - class_weight to handle class imbalance
-  - Hyperperameter tuning
+- Prepare demographic, service, tenure, and billing features.
+- Encode categorical variables.
+- Apply the documented IQR-based outlier handling.
+- Split the data into training and test sets.
+- Use class weighting to address class imbalance.
+- Tune Logistic Regression with GridSearchCV.
 
----
+## Selected model configuration
 
-### 🧪 Final Model: Logistic Regression (Tuned)
-- `penalty='l1'` (Lasso)
-- `C=0.01` (strong regularization)
-- `solver='liblinear'`
-- `class_weight='balanced'`
+- Penalty: L1
+- Regularisation strength: `C=0.01`
+- Solver: `liblinear`
+- Class weights: `balanced`
 
----
+## Reported test-set metrics
 
-### ✅ Performance Metrics (Test Set)
+| Metric | Result |
+|---|---:|
+| Accuracy | 71.546% |
+| Precision | 48.2% |
+| Recall | 66.4% |
+| F1 score | 55.7% |
 
-| Metric       | Value     |
-|--------------|-----------|
-| **Accuracy** | 71.546%    |
-| **Precision**| 48.2%     |
-| **Recall**   | 66.4%     |
-| **F1 Score** | 55.7%     |
+Reported confusion matrix:
 
----
-
-**Confusion Matrix:**
-
+```text
 [[727, 189],
+ [ 89, 176]]
+```
 
-[ 89, 176]]
+These results are retained from the repository's original documentation. Verify that the notebook reproduces the same split, class order, and metrics before citing them externally.
 
----
+## Interpretation
 
-### 📈 Key Takeaways:
-- High recall ensures most churners are caught
-- L1 penalty helps in automatic feature selection
-- Balanced approach to handle imbalanced labels
-- GridSearchCV helped optimize performance
+The recall score indicates that the model identifies a portion of customers who churn, while precision shows that some customers flagged as churners do not churn. The operating threshold should be selected with business costs in mind rather than accuracy alone.
 
----
+## Technology
+
+Python, Pandas, NumPy, Scikit-learn, and Jupyter Notebook.
+
+## Limitations
+
+Model performance depends on dataset quality, preprocessing, class balance, and the train/test split. This project is an educational prototype, not a deployed retention decision system.
+
+## Author
+
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha) · [Portfolio](https://janisha2005.github.io/Janisha-S-Portfolio/)
